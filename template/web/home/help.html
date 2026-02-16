@@ -1,0 +1,1452 @@
+{% extends 'web/partials/base.html' %}
+{% load static i18n %}
+
+{% block content %}
+<div id="alert-message" class="alert d-none alert-dismissible fixed-top text-center mx-auto" style="max-width: 400px; z-index: 9999; margin-top: 80px;" role="alert">
+  <span id="alert-text"></span>
+</div>
+
+<section class="banner-section banner-small ratio_65">
+  <div class="container-fluid-lg">
+      <div class="slider-4-banner arrow-slider slick-height">
+        {% if banner %}
+          {% for i in banner %}
+          <div>
+              <div class=" banner-contain-3 hover-effect">
+                  <a href="javascript:void(0)" class="banner-image">
+                    {% if LANGUAGE_CODE == 'ar' %}
+                      <img src="{{ i.arabic_image.url }}" class="bg-img" alt="Banner Arabic">
+                      {% else %}
+                      <img src="{{ i.image.url }}" class="bg-img" alt="Banner English">
+                    {% endif %}
+                  </a>
+                  <div class="banner-detail p-center-left w-75 banner-p-sm mend-auto">
+                      <div>
+                          <button onclick="location.href = '{% url "web:shop" %}';"
+                              class="btn shop-now-button mt-3 ps-0 mend-auto theme-color fw-bold">Shop Now <i
+                                  class="fa-solid fa-chevron-right"></i></button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          {% endfor %}
+        {% endif %}
+          
+      </div>
+  </div>
+</section>
+
+<!-- Category Section Start -->
+<section class="d-none">
+    <div class="container-fluid-lg">
+        <div class="row">
+            <div class="col-12">
+                <div class="slider-9 mb-4">
+                    
+                    <div>
+                        <a href="javascript:void(0)" class="category-box category-box-2 category-dark"
+                            data-wow-delay="0.5s">
+                            <div>
+                                <img src="{% static 'web/assets/svg/2/5.svg' %}" class="blur-up lazyload" alt="Image">
+                                <h5>category1</h5>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div>
+                        <a href="javascript:void(0)" class="category-box category-box-2 category-dark"
+                            data-wow-delay="0.6s">
+                            <div>
+                                <img src="{% static 'web/assets/svg/2/6.svg' %}" class="blur-up lazyload" alt="Image">
+                                <h5>category2</h5>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div>
+                        <a href="javascript:void(0)" class="category-box category-box-2 category-dark"
+                            data-wow-delay="0.7s">
+                            <div>
+                                <img src="{% static 'web/assets/svg/2/7.svg' %}" class="blur-up lazyload" alt="Image">
+                                <h5>category3</h5>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div>
+                        <a href="javascript:void(0)" class="category-box category-box-2 category-dark"
+                            data-wow-delay="0.8s">
+                            <div>
+                                <img src="{% static 'web/assets/svg/2/8.svg' %}" class="blur-up lazyload" alt="Image">
+                                <h5>category4</h5>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div>
+                        <a href="javascript:void(0)" class="category-box category-box-2 category-dark"
+                            data-wow-delay="0.9s">
+                            <div>
+                                <img src="{% static 'web/assets/svg/2/9.svg' %}" class="blur-up lazyload" alt="Image">
+                                <h5>category5</h5>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Category Section End -->
+
+<!-- Banner Section Start -->
+<section class="ratio_60 mb-5 none-mobile">
+    <div class="container-fluid-lg">
+        <div class="row g-3 ">
+            <div class="col-xxl-3 col-sm-6 width-banner">
+                <a href="javascript:void(0)" class="banner-contain-2 hover-effect">
+                    <img src="{% static 'web/assets/images/cake/banner/5.jpg' %}" class="bg-img blur-up lazyload" alt="Image">
+                </a>
+            </div>
+
+            <div class="col-xxl-3 col-sm-6 width-banner">
+                <a href="javascript:void(0)" class="banner-contain-2 hover-effect">
+                    <img src="{% static 'web/assets/images/cake/banner/6.jpg' %}" class="bg-img blur-up lazyload" alt="Image">
+                </a>
+            </div>
+
+            <div class="col-xxl-3 col-sm-6 width-banner">
+                <a href="javascript:void(0)" class="banner-contain-2 hover-effect">
+                    <img src="{% static 'web/assets/images/cake/banner/7.jpg' %}" class="bg-img blur-up lazyload" alt="Image">
+                </a>
+            </div>
+
+            <div class="col-xxl-3 col-sm-6 width-banner">
+                <a href="javascript:void(0)" class="banner-contain-2 hover-effect">
+                    <img src="{% static 'web/assets/images/cake/banner/8.jpg' %}" class="bg-img blur-up lazyload" alt="Image">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Banner Section End -->
+
+  <!-- Product New-Arrived Start -->
+{% if new_arrvied %}
+  <section class="product-section-3 bg-arrived">
+    <div class="container-fluid-lg">
+      <div class="row">
+        <div class="col-12">
+          <div class="title title-flex">
+            <div>
+                <a href="{% url "web:arrived" %}">
+                <h2>{% trans "New Arrived" %}</h2>
+                </a>
+                <span class="title-leaf">
+                      <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+                </span>
+            </div>
+            <div class="timing-box">
+                <div class="timing theme-bg-color">
+                    <a href="{% url "web:arrived" %}"><h6 class="name">{% trans 'More Products' %}</h6></a>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <div class="row">
+        <div class="col-12">
+          <div class="slider-7_1 arrow-slider img-slider">
+            {% for product in new_arrvied %}
+              <div>
+                <div class="product-box-4 wow fadeInUp card card-product"> 
+                  <!-- 🖼️ Product Image & Wishlist Button -->
+                  <div class="product-image product-image-2">
+                    <button data-product_id="{{ product.id }}" class="wishlist-btn btn-action-wishlist">
+                      <i class="fa fa-heart"></i>
+                    </button>
+                    <a href="{{ product.get_absolute_url }}">
+                      <img src="{{ product.image.url }}" class="img-fluid blur-up lazyload" alt="{{ product.title }}">
+                    </a>
+
+                    <ul class="option">
+                      <!-- 👇 Wishlist Button -->
+                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                        <a href="javascript:void(0)" 
+                          class="notifi-wishlist btn-action-wishlist" 
+                          data-product_id="{{ product.id }}">
+                          <i class="iconly-Heart icli"></i>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>               
+
+                  <!-- 🛍️ Product Detail -->
+
+                  <div class="product-detail">
+                    <a href="{{ product.get_absolute_url }}">
+                      <h5 class="name text-title">{{ product.title }}</h5>
+                    </a>
+                    <div class="content-flex">
+                    <h5 class="price theme-color sale_price">
+                      AED {{ product.get_sale_price_t|floatformat:0 }}
+                      <del class="original_price">
+                        AED {{ product.get_regular_price_t|floatformat:0 }}
+                      </del>
+                    </h5>
+
+                    <!-- 📝 Product Size Dropdown -->
+                    {% if product.get_sizes %}
+                    <div class="product-size-select no-size" style="margin-top:10px;">
+                      <select name="product_size" 
+                              style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                        {% for size in product.get_sizes %}
+                        <option 
+                          value="{{ size.id }}" 
+                          {% if product.get_sizes_t.first %}
+                            data-available_id="{{ product.get_sizes_t.first.id }}"
+                          {% else %}
+                            data-available_id="{{ product.id }}"
+                          {% endif %}
+                          data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                          data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                          data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                          {% if forloop.first %}selected{% endif %}>
+                          {{ size.weight }}{{ size.unit }}
+                        </option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                    {% endif %}
+                  </div>
+
+
+                  </div>
+
+                </div>
+
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+  <!-- Product New-Arrived End -->
+
+<!-- Product Section Start -->
+<section>
+    <div class="container-fluid-lg">
+        <div class="row g-3">
+            <div class="col-xxl-9 col-xl-8">
+
+                {% if dried %}
+                  <div class="title title-flex">
+                      <div>
+                          <h2>{% trans 'Dried Products' %}</h2>
+                          <span class="title-leaf">
+                            <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">    
+                          </span>
+                      </div>
+                      <div class="timing-box">
+                          <div class="timing theme-bg-color">
+                              <a href="{% url "web:dried" %}">
+                              <h6 class="name">{% trans 'More Products' %}</h6>
+                              </a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="product-box-slider-2 no-arrow">
+                      
+                    {% for i in dried %}
+                      <div>
+                          <div class="product-box product-box-bg wow fadeInUp card-product">
+                              <div class="product-image ">
+                                <button data-product_id="{{ i.get_sizes_t.first.id|default:i.id }}" class="wishlist-btn btn-action-wishlist">
+                                  <i class="fa fa-heart"></i>
+                                </button>
+                                  <a href="{{ i.get_absolute_url }}">
+                                      {% comment %} <img src="{% static 'web/assets/images/cake/product/1.png' %}" {% endcomment %}
+                                      <img src="{{ i.image.url }}" class="img-fluid blur-up lazyload" alt="Image">
+                                  </a>
+                                  <ul class="product-option">
+                                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                                      <a href="javascript:void(0)" 
+                                        class="notifi-wishlist btn-action-wishlist" 
+                                        {% if i.get_sizes_t.first %}
+                                          data-product_id="{{ i.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-product_id="{{ i.id }}"
+                                        {% endif %}>
+                                        <i data-feather="heart"></i>
+                                      </a>
+                                      </li>
+                                  </ul>
+                              </div>
+                              <div class="product-detail">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <h6 class="name">
+                                          {{ i.title }}
+                                      </h6>
+                                  </a>
+                                  </h5 class="sold text-content">
+                                    <span class="theme-color price">
+                                      AED {{ i.get_sale_price_t|floatformat:0 }}
+                                    </span>
+                                    <del>
+                                      AED {{ i.get_regular_price_t|floatformat:0 }}
+                                    </del>
+                                  </h5>
+                                  {% if i.get_sizes %}
+                                  <div class="product-size-select no-size" style="margin-top:10px;">
+                                    <select name="product_size" 
+                                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                                      {% for size in i.get_sizes %}
+                                      <option 
+                                        value="{{ size.id }}" 
+                                        {% if product.get_sizes_t.first %}
+                                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-available_id="{{ product.id }}"
+                                        {% endif %}
+                                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                                        {% if forloop.first %}selected{% endif %}>
+                                        {{ size.weight }}{{ size.unit }}
+                                      </option>
+                                      {% endfor %}
+                                    </select>
+                                  </div>
+                                  {% endif %}
+                                  <div class="product-rating mt-2">
+                                      <ul class="rating">
+                                        {% for star in "12345" %}
+                                          {% if star|add:0 <= product.average_rating %}
+                                          <li>
+                                            <i data-feather="star" class="fill"></i>
+                                          </li>
+                                        {% else %}
+                                          <li>
+                                            <i data-feather="star"></i>
+                                          </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                      </ul>
+
+                                      <h6 class="theme-color">( {{ i.num_of_reviews }} )</h6>
+                                  </div>
+
+                                  <div class="add-to-cart-box bg-white">
+                                      <button class="btn btn-add-cart addcart-button" onclick="window.location.href='{{ i.get_absolute_url }}'">
+                                        View
+                                      </button>
+                                      
+                                  </div>
+                              </div>
+                          </div>                       
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if powder %}
+                  <div class="title title-flex">
+                      <div>
+                          <h2>{% trans 'Powder Products' %}</h2>
+                          <span class="title-leaf">
+                            <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+                          </span>
+                      </div>
+                      <div class="timing-box">
+                          <div class="timing theme-bg-color">
+                            <a href="{% url "web:powder" %}"><h6 class="name">{% trans 'More Products' %}</h6></a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="product-box-slider-2 no-arrow"> 
+                    {% for i in powder %}                
+                    <div>
+                          <div class="product-box product-box-bg wow fadeInUp card-product">
+                              <div class="product-image">
+                                <button class="wishlist-btn btn-action-wishlist" data-product_id="{{ i.get_sizes_t.first.id|default:i.id }}">
+                                  <i class="fa fa-heart"></i>
+                                </button>
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <img src="{{ i.image.url }}" class="img-fluid blur-up lazyload" alt="Image">
+                                  </a>
+                                  <ul class="product-option">
+                                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                                      <a href="javascript:void(0)" 
+                                        class="notifi-wishlist btn-action-wishlist" 
+                                        {% if i.get_sizes_t.first %}
+                                          data-product_id="{{ i.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-product_id="{{ i.id }}"
+                                        {% endif %}>
+                                        <i data-feather="heart"></i>
+                                      </a>
+                                      </li>
+                                  </ul>
+                              </div>
+                              <div class="product-detail">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <h6 class="name">
+                                          {{ i.title }}
+                                      </h6>
+                                  </a>
+                                  </h5 class="sold text-content">
+                                    <span class="theme-color price">
+                                      AED {{ i.get_sale_price_t|floatformat:0 }}
+                                    </span>
+                                    <del>
+                                      AED {{ i.get_regular_price_t|floatformat:0 }}
+                                    </del>
+                                  </h5>
+                                  {% if i.get_sizes %}
+                                  <div class="product-size-select no-size" style="margin-top:10px;">
+                                    <select name="product_size" 
+                                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                                      {% for size in i.get_sizes %}
+                                      <option 
+                                        value="{{ size.id }}" 
+                                        {% if product.get_sizes_t.first %}
+                                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-available_id="{{ product.id }}"
+                                        {% endif %}
+                                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                                        {% if forloop.first %}selected{% endif %}>
+                                        {{ size.weight }}{{ size.unit }}
+                                      </option>
+                                      {% endfor %}
+                                    </select>
+                                  </div>
+                                  {% endif %}
+                                  <div class="product-rating mt-2">
+                                      <ul class="rating">
+                                        {% for star in "12345" %}
+                                          {% if star|add:0 <= product.average_rating %}
+                                          <li>
+                                            <i data-feather="star" class="fill"></i>
+                                          </li>
+                                        {% else %}
+                                          <li>
+                                            <i data-feather="star"></i>
+                                          </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                      </ul>
+
+                                      <h6 class="theme-color">( {{ i.num_of_reviews }} )</h6>
+                                  </div>
+
+                                  <div class="add-to-cart-box bg-white">
+                                      <button class="btn btn-add-cart addcart-button" onclick="window.location.href='{{ i.get_absolute_url }}'">
+                                        View
+                                      </button>
+                                      
+                                  </div>
+                              </div>
+                          </div>                       
+                      </div>
+                    {% endfor %}  
+                  </div>
+                {% endif %}
+
+                {% if incense %}
+                  <div class="title title-flex">
+                      <div>
+                          <h2>{% trans 'Incense Products' %} </h2>
+                          <span class="title-leaf">
+                            <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+                          </span>
+                      </div>
+                      <div class="timing-box">
+                          <div class="timing theme-bg-color">
+                            <a href="{% url "web:incense" %}">
+                              <h6 class="name">{% trans 'More Products' %}</h6></a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="product-box-slider-2 no-arrow">  
+                    {% for i in incense %}
+                        <div>
+                          <div class="product-box product-box-bg wow fadeInUp card-product">
+                            <button class="wishlist-btn btn-action-wishlist" data-product_id="{{ i.get_sizes_t.first.id|default:i.id }}">
+                              <i class="fa fa-heart"></i>
+                            </button>
+                              <div class="product-image">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      {% comment %} <img src="{% static 'web/assets/images/cake/product/1.png' %}" {% endcomment %}
+                                      <img src="{{ i.image.url }}" class="img-fluid blur-up lazyload" alt="Image">
+                                  </a>
+                                  <ul class="product-option">
+                                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                                      <a href="javascript:void(0)" 
+                                        class="notifi-wishlist btn-action-wishlist" 
+                                        {% if i.get_sizes_t.first %}
+                                          data-product_id="{{ i.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-product_id="{{ i.id }}"
+                                        {% endif %}>
+                                        <i data-feather="heart"></i>
+                                      </a>
+                                      </li>
+                                  </ul>
+                              </div>
+                              <div class="product-detail">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <h6 class="name">
+                                          {{ i.title }}
+                                      </h6>
+                                  </a>
+                                  </h5 class="sold text-content">
+                                    <span class="theme-color price">
+                                      AED {{ i.get_sale_price_t|floatformat:0 }}
+                                    </span>
+                                    <del>
+                                      AED {{ i.get_regular_price_t|floatformat:0 }}
+                                    </del>
+                                  </h5>
+                                  {% if i.get_sizes %}
+                                  <div class="product-size-select no-size" style="margin-top:10px;">
+                                    <select name="product_size" 
+                                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                                      {% for size in i.get_sizes %}
+                                      <option 
+                                        value="{{ size.id }}" 
+                                        {% if product.get_sizes_t.first %}
+                                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-available_id="{{ product.id }}"
+                                        {% endif %}
+                                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                                        {% if forloop.first %}selected{% endif %}>
+                                        {{ size.weight }}{{ size.unit }}
+                                      </option>
+                                      {% endfor %}
+                                    </select>
+                                  </div>
+                                  {% endif %}
+                                  <div class="product-rating mt-2">
+                                      <ul class="rating">
+                                        {% for star in "12345" %}
+                                          {% if star|add:0 <= product.average_rating %}
+                                          <li>
+                                            <i data-feather="star" class="fill"></i>
+                                          </li>
+                                        {% else %}
+                                          <li>
+                                            <i data-feather="star"></i>
+                                          </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                      </ul>
+
+                                      <h6 class="theme-color">( {{ i.num_of_reviews }} )</h6>
+                                  </div>
+
+                                  <div class="add-to-cart-box bg-white">
+                                      <button class="btn btn-add-cart addcart-button" onclick="window.location.href='{{ i.get_absolute_url }}'">
+                                        View
+                                      </button>
+                                      
+                                  </div>
+                              </div>
+                          </div>                       
+                      </div>
+                      {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if whole %}
+                  <div class="title title-flex">
+                      <div>
+                          <h2>{% trans 'Whole Products' %} </h2>
+                          <span class="title-leaf">
+                            <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+                          </span>
+                      </div>
+                      <div class="timing-box">
+                          <div class="timing theme-bg-color">
+                              <a href="{% url "web:whole" %}">
+                              <h6 class="name">{% trans 'More Products' %}</h6></a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="product-box-slider-2 no-arrow">  
+                    {% for i in whole %}
+                        <div>
+                          <div class="product-box product-box-bg wow fadeInUp card-product">
+                            <button class="wishlist-btn btn-action-wishlist" data-product_id="{{ i.get_sizes_t.first.id|default:i.id }}">
+                              <i class="fa fa-heart"></i>
+                            </button>
+                              <div class="product-image">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      {% comment %} <img src="{% static 'web/assets/images/cake/product/1.png' %}" {% endcomment %}
+                                      <img src="{{ i.image.url }}" class="img-fluid blur-up lazyload" alt="Image">
+                                  </a>
+                                  <ul class="product-option">
+                                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                                      <a href="javascript:void(0)" 
+                                        class="notifi-wishlist btn-action-wishlist" 
+                                        {% if i.get_sizes_t.first %}
+                                          data-product_id="{{ i.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-product_id="{{ i.id }}"
+                                        {% endif %}>
+                                        <i data-feather="heart"></i>
+                                      </a>
+                                      </li>
+                                  </ul>
+                              </div>
+                              <div class="product-detail">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <h6 class="name">
+                                          {{ i.title }}
+                                      </h6>
+                                  </a>
+                                  </h5 class="sold text-content">
+                                    <span class="theme-color price">
+                                      AED {{ i.get_sale_price_t|floatformat:0 }}
+                                    </span>
+                                    <del>
+                                      AED {{ i.get_regular_price_t|floatformat:0 }}
+                                    </del>
+                                  </h5>
+                                  {% if i.get_sizes %}
+                                  <div class="product-size-select no-size" style="margin-top:10px;">
+                                    <select name="product_size" 
+                                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                                      {% for size in i.get_sizes %}
+                                      <option 
+                                        value="{{ size.id }}" 
+                                        {% if product.get_sizes_t.first %}
+                                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-available_id="{{ product.id }}"
+                                        {% endif %}
+                                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                                        {% if forloop.first %}selected{% endif %}>
+                                        {{ size.weight }}{{ size.unit }}
+                                      </option>
+                                      {% endfor %}
+                                    </select>
+                                  </div>
+                                  {% endif %}
+                                  <div class="product-rating mt-2">
+                                      <ul class="rating">
+                                        {% for star in "12345" %}
+                                          {% if star|add:0 <= product.average_rating %}
+                                          <li>
+                                            <i data-feather="star" class="fill"></i>
+                                          </li>
+                                        {% else %}
+                                          <li>
+                                            <i data-feather="star"></i>
+                                          </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                      </ul>
+
+                                      <h6 class="theme-color">( {{ i.num_of_reviews }} )</h6>
+                                  </div>
+
+                                  <div class="add-to-cart-box bg-white">
+                                      <button class="btn btn-add-cart addcart-button" onclick="window.location.href='{{ i.get_absolute_url }}'">
+                                        View
+                                      </button>
+                                      
+                                  </div>
+                              </div>
+                          </div>                       
+                      </div>
+                      {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if health %}
+                  <div class="title title-flex">
+                      <div>
+                          <h2>{% trans 'Health Products' %} </h2>
+                          <span class="title-leaf">
+                            <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+                          </span>
+                      </div>
+                      <div class="timing-box">
+                          <div class="timing theme-bg-color">
+                              <a href="{% url "web:health" %}">
+                              <h6 class="name">{% trans 'More Products' %}</h6></a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="product-box-slider-2 no-arrow">  
+                    {% for i in health %}
+                        <div>
+                          <div class="product-box product-box-bg wow fadeInUp card-product">
+                            <button class="wishlist-btn btn-action-wishlist" data-product_id="{{ i.get_sizes_t.first.id|default:i.id }}">
+                              <i class="fa fa-heart"></i>
+                            </button>                            
+                              <div class="product-image">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      {% comment %} <img src="{% static 'web/assets/images/cake/product/1.png' %}" {% endcomment %}
+                                      <img src="{{ i.image.url }}" class="img-fluid blur-up lazyload" alt="Image">
+                                  </a>
+                                  <ul class="product-option">
+                                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                                      <a href="javascript:void(0)" 
+                                        class="notifi-wishlist btn-action-wishlist" 
+                                        {% if i.get_sizes_t.first %}
+                                          data-product_id="{{ i.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-product_id="{{ i.id }}"
+                                        {% endif %}>
+                                        <i data-feather="heart"></i>
+                                      </a>
+                                      </li>
+                                  </ul>
+                              </div>
+                              <div class="product-detail">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <h6 class="name">
+                                          {{ i.title }}
+                                      </h6>
+                                  </a>
+                                  </h5 class="sold text-content">
+                                    <span class="theme-color price">
+                                      AED {{ i.get_sale_price_t|floatformat:0 }}
+                                    </span>
+                                    <del>
+                                      AED {{ i.get_regular_price_t|floatformat:0 }}
+                                    </del>
+                                  </h5>
+                                  {% if i.get_sizes %}
+                                  <div class="product-size-select no-size" style="margin-top:10px;">
+                                    <select name="product_size" 
+                                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                                      {% for size in i.get_sizes %}
+                                      <option 
+                                        value="{{ size.id }}" 
+                                        {% if product.get_sizes_t.first %}
+                                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-available_id="{{ product.id }}"
+                                        {% endif %}
+                                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                                        {% if forloop.first %}selected{% endif %}>
+                                        {{ size.weight }}{{ size.unit }}
+                                      </option>
+                                      {% endfor %}
+                                    </select>
+                                  </div>
+                                  {% endif %}
+                                  <div class="product-rating mt-2">
+                                      <ul class="rating">
+                                        {% for star in "12345" %}
+                                          {% if star|add:0 <= product.average_rating %}
+                                          <li>
+                                            <i data-feather="star" class="fill"></i>
+                                          </li>
+                                        {% else %}
+                                          <li>
+                                            <i data-feather="star"></i>
+                                          </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                      </ul>
+
+                                      <h6 class="theme-color">( {{ i.num_of_reviews }} )</h6>
+                                  </div>
+
+                                  <div class="add-to-cart-box bg-white">
+                                      <button class="btn btn-add-cart addcart-button" onclick="window.location.href='{{ i.get_absolute_url }}'">
+                                        View
+                                      </button>
+                                      
+                                  </div>
+                              </div>
+                          </div>                       
+                      </div>
+                      {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if slice %}
+                  <div class="title title-flex">
+                      <div>
+                          <h2>{% trans 'slice Products' %} </h2>
+                          <span class="title-leaf">
+                            <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+                          </span>
+                      </div>
+                      <div class="timing-box">
+                          <div class="timing theme-bg-color">
+                              <a href="{% url "web:slice" %}">
+                              <h6 class="name">{% trans 'More Products' %}</h6></a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="product-box-slider-2 no-arrow">  
+                    {% for i in slice %}
+                        <div>
+                          <div class="product-box product-box-bg wow fadeInUp card-product">
+                            <button class="wishlist-btn btn-action-wishlist" data-product_id="{{ i.get_sizes_t.first.id|default:i.id }}">
+                              <i class="fa fa-heart"></i>
+                            </button>
+                              <div class="product-image">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      {% comment %} <img src="{% static 'web/assets/images/cake/product/1.png' %}" {% endcomment %}
+                                      <img src="{{ i.image.url }}" class="img-fluid blur-up lazyload" alt="Image">
+                                  </a>
+                                  <ul class="product-option">
+                                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                                      <a href="javascript:void(0)" 
+                                        class="notifi-wishlist btn-action-wishlist" 
+                                        {% if i.get_sizes_t.first %}
+                                          data-product_id="{{ i.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-product_id="{{ i.id }}"
+                                        {% endif %}>
+                                        <i data-feather="heart"></i>
+                                      </a>
+                                      </li>
+                                  </ul>
+                              </div>
+                              <div class="product-detail">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <h6 class="name">
+                                          {{ i.title }}
+                                      </h6>
+                                  </a>
+                                  </h5 class="sold text-content">
+                                    <span class="theme-color price">
+                                      AED {{ i.get_sale_price_t|floatformat:0 }}
+                                    </span>
+                                    <del>
+                                      AED {{ i.get_regular_price_t|floatformat:0 }}
+                                    </del>
+                                  </h5>
+                                  {% if i.get_sizes %}
+                                  <div class="product-size-select no-size" style="margin-top:10px;">
+                                    <select name="product_size" 
+                                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                                      {% for size in i.get_sizes %}
+                                      <option 
+                                        value="{{ size.id }}" 
+                                        {% if product.get_sizes_t.first %}
+                                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-available_id="{{ product.id }}"
+                                        {% endif %}
+                                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                                        {% if forloop.first %}selected{% endif %}>
+                                        {{ size.weight }}{{ size.unit }}
+                                      </option>
+                                      {% endfor %}
+                                    </select>
+                                  </div>
+                                  {% endif %}
+                                  <div class="product-rating mt-2">
+                                      <ul class="rating">
+                                        {% for star in "12345" %}
+                                          {% if star|add:0 <= product.average_rating %}
+                                          <li>
+                                            <i data-feather="star" class="fill"></i>
+                                          </li>
+                                        {% else %}
+                                          <li>
+                                            <i data-feather="star"></i>
+                                          </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                      </ul>
+
+                                      <h6 class="theme-color">( {{ i.num_of_reviews }} )</h6>
+                                  </div>
+
+                                  <div class="add-to-cart-box bg-white">
+                                      <button class="btn btn-add-cart addcart-button" onclick="window.location.href='{{ i.get_absolute_url }}'">
+                                        View
+                                      </button>
+                                      
+                                  </div>
+                              </div>
+                          </div>                       
+                      </div>
+                      {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if non_salt %}
+                  <div class="title title-flex">
+                      <div>
+                          <h2>{% trans 'Non Salt Products' %}</h2>
+                          <span class="title-leaf">
+                            <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+                          </span>
+                      </div>
+                      <div class="timing-box">
+                          <div class="timing theme-bg-color">
+                              <a href="{% url "web:non_salt" %}">
+                              <h6 class="name">{% trans 'More Products' %}</h6></a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="product-box-slider-2 no-arrow">  
+                    {% for i in non_salt %}
+                        <div>
+                          <div class="product-box product-box-bg wow fadeInUp card-product">
+                            <button class="wishlist-btn btn-action-wishlist" data-product_id="{{ i.get_sizes_t.first.id|default:i.id }}">
+                              <i class="fa fa-heart"></i>
+                            </button>
+                              <div class="product-image">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      {% comment %} <img src="{% static 'web/assets/images/cake/product/1.png' %}" {% endcomment %}
+                                      <img src="{{ i.image.url }}" class="img-fluid blur-up lazyload" alt="Image">
+                                  </a>
+                                  <ul class="product-option">
+                                      <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                                      <a href="javascript:void(0)" 
+                                        class="notifi-wishlist btn-action-wishlist" 
+                                        {% if i.get_sizes_t.first %}
+                                          data-product_id="{{ i.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-product_id="{{ i.id }}"
+                                        {% endif %}>
+                                        <i data-feather="heart"></i>
+                                      </a>
+                                      </li>
+                                  </ul>
+                              </div>
+                              <div class="product-detail">
+                                  <a href="{{ i.get_absolute_url }}">
+                                      <h6 class="name">
+                                          {{ i.title }}
+                                      </h6>
+                                  </a>
+                                  </h5 class="sold text-content">
+                                    <span class="theme-color price">
+                                      AED {{ i.get_sale_price_t|floatformat:0 }}
+                                    </span>
+                                    <del>
+                                      AED {{ i.get_regular_price_t|floatformat:0 }}
+                                    </del>
+                                  </h5>
+                                  {% if i.get_sizes %}
+                                  <div class="product-size-select no-size" style="margin-top:10px;">
+                                    <select name="product_size" 
+                                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                                      {% for size in i.get_sizes %}
+                                      <option 
+                                        value="{{ size.id }}" 
+                                        {% if product.get_sizes_t.first %}
+                                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                                        {% else %}
+                                          data-available_id="{{ product.id }}"
+                                        {% endif %}
+                                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                                        {% if forloop.first %}selected{% endif %}>
+                                        {{ size.weight }}{{ size.unit }}
+                                      </option>
+                                      {% endfor %}
+                                    </select>
+                                  </div>
+                                  {% endif %}
+                                  <div class="product-rating mt-2">
+                                      <ul class="rating">
+                                        {% for star in "12345" %}
+                                          {% if star|add:0 <= product.average_rating %}
+                                          <li>
+                                            <i data-feather="star" class="fill"></i>
+                                          </li>
+                                        {% else %}
+                                          <li>
+                                            <i data-feather="star"></i>
+                                          </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                      </ul>
+
+                                      <h6 class="theme-color">( {{ i.num_of_reviews }} )</h6>
+                                  </div>
+
+                                  <div class="add-to-cart-box bg-white">
+                                      <button class="btn btn-add-cart addcart-button" onclick="window.location.href='{{ i.get_absolute_url }}'">
+                                        View
+                                      </button>
+                                      
+                                  </div>
+                              </div>
+                          </div>                       
+                      </div>
+                      {% endfor %}
+                  </div>
+                {% endif %}
+            </div>
+
+            
+
+            <div class="col-xxl-3 col-xl-4 d-none d-xl-block">
+                <div class="position-sticky top-0">
+                    <div class="ratio_209 rounded wow fadeIn">
+                        <div class="banner-contain-2 rounded hover-effect">
+                            <img src="{% static 'web/assets/images/cake/banner/10.jpg' %}" class="bg-img blur-up lazyload" alt="Image">
+                            <div class="banner-detail p-top-left">
+                                <div>
+                                    <h6 class="text-uppercase theme-color fw-500">food beve</h6>
+                                    <h3 class="text-uppercase">
+                                        special <span class="brand-name">Al Zahr</span>
+                                    </h3>
+                                    <p class="text-content fw-500 mt-3 lh-lg d-none">Special offer on the discount very
+                                        hungry tea</p>
+
+                                    <div class="banner-detail-box banner-detail-box-2 mb-md-3 mb-1 d-none">
+                                        <h4 class="text-uppercase">up to</h4>
+                                        <h2 class="mt-2">50%</h2>
+                                        <h3 class="text-uppercase">off</h3>
+                                    </div>
+
+                                    <div>
+                                        <button onclick="location.href = '{% url "web:shop" %}';"
+                                            class="btn text-white btn-md mt-xxl-4 mt-2 home-button mend-auto theme-bg-color d-none">Shop
+                                            Now<i class="fa-solid fa-right-long icon ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ratio_125 section-t-space wow fadeIn">
+                        <div class="banner-contain-2 rounded hover-effect">
+                            <img src="{% static 'web/assets/images/cake/banner/9.jpg' %}" class="bg-img blur-up lazyload" alt="Image">
+                            <div class="banner-detail p-top-left">
+                                <div>
+                                    <h6 class="text-uppercase theme-color fw-500 d-none">Freash Every Day!</h6>
+                                  <h3 class="text-pacifico mt-2">smell<span class="theme-color">incense</span>
+                                    </h3>
+                                    <p class="text-content fw-500 mt-3 w-75 mend-auto d-none">freash.</p>
+                                    <button onclick="location.href = '{% url "web:shop" %}';"
+                                        class="btn text-white btn-md mt-2 home-button mend-auto theme-bg-color d-none">
+                                        Shop Now <i class="fa-solid fa-right-long icon ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Product Section End -->
+
+
+  <!-- Product Section Start -->
+  {% if best_seller_products %}
+    <section class="product-section bg-arrived pt-4 mt-5">
+      <div class="container-fluid-lg">
+        <div class="title">
+          <h2><span class="title-red">Top Bestsellers</span> Products</h2>
+        </div>
+
+        <div class="slider-6 img-slider slick-slider-1 arrow-slider">
+          {% for product in best_seller_products %}
+            <div>
+              <div class="product-box-4 wow fadeInUp card card-product">
+  
+                <!-- 🖼️ Product Image & Wishlist Button -->
+                <div class="product-image product-image-2">
+                  <a href="{{ product.get_absolute_url }}">
+                    <img src="{{ product.image.url }}" class="img-fluid blur-up lazyload" alt="{{ product.title }}">
+                  </a>
+
+                  <ul class="option">
+                    <!-- 👇 Wishlist Button -->
+                    <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                      <a href="javascript:void(0)" 
+                        class="notifi-wishlist btn-action-wishlist" 
+                        data-product_id="{{ product.id }}">
+                        <i class="iconly-Heart icli"></i>
+                      </a>
+                    </li>
+                  </ul>
+                </div>               
+                <!-- 🛍️ Product Detail -->
+                <div class="product-detail">
+                  <a href="{{ product.get_absolute_url }}">
+                    <h5 class="name text-title">{{ product.title }}</h5>
+                  </a>
+                  <div class="content-flex">
+                  <h5 class="price theme-color sale_price">
+                    AED {{ product.get_sale_price_t|floatformat:0 }}
+                    <del class="original_price">
+                      AED {{ product.get_regular_price_t|floatformat:0 }}
+                    </del>
+                  </h5>
+
+                  <!-- 📝 Product Size Dropdown -->
+                  {% if product.get_sizes %}
+                  <div class="product-size-select no-size" style="margin-top:10px;">
+                    <select name="product_size" 
+                            style="padding:5px; border-radius:10px; background-color:#fff; border-color:#0aad0a;">
+                      {% for size in product.get_sizes %}
+                      <option 
+                        value="{{ size.id }}" 
+                        {% if product.get_sizes_t.first %}
+                          data-available_id="{{ product.get_sizes_t.first.id }}"
+                        {% else %}
+                          data-available_id="{{ product.id }}"
+                        {% endif %}
+                        data-original_price="{{ size.regular_price|floatformat:0 }}" 
+                        data-sale_price="{{ size.sale_price|floatformat:0 }}" 
+                        data-offer_percent="{{ size.offer_percent|floatformat:2 }}" 
+                        {% if forloop.first %}selected{% endif %}>
+                        {{ size.weight }}{{ size.unit }}
+                      </option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  {% endif %}
+                </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+  <!-- Product Section End -->
+
+  <!-- brand Section Start -->
+  {% if brands_active %}
+  <section class="mt-5 mb-3">
+    <div class="container-fluid-lg">
+      <div class="row">
+        <div class="col-12">
+          <div class="title">
+            <h2>Our <span class="title-red"> Brand</span></h2>
+            <span class="title-leaf">
+              <img src="{% static 'web/assets/svg/zahr.jpg' %}" style="width: 35px; , height: 35px;" alt="Image">
+            </span>
+          </div>
+
+          <div class="category-slider-2 product-wrapper no-arrow">
+            
+            {% for b in brands_active %}
+              <div>
+                <a href="javascript:void(0)" class="category-dark">
+                  <div>
+                    {% if b.image %}
+                    <img src="{{ b.image.url }}" class="blur-up lazyload brand-img" alt="brand Image" />
+                    {% endif %}
+                  </div>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  <!-- brand Section End -->
+
+
+  {% block js %}
+    <script src="{% static 'web/assets/js/index.js' %}"></script>
+
+    <script>
+      document.querySelector('.qty-right-plus').addEventListener('click', function () {
+        let quantityInput = document.querySelector('.qty-input')
+        quantityInput.value = parseInt(quantityInput.value) + 1
+        document.querySelector('#hidden_quantity').value = quantityInput.value
+      })
+      
+      document.querySelector('.qty-left-minus').addEventListener('click', function () {
+        let quantityInput = document.querySelector('.qty-input')
+        if (parseInt(quantityInput.value) > 1) {
+          quantityInput.value = parseInt(quantityInput.value) - 1
+          document.querySelector('#hidden_quantity').value = quantityInput.value
+        }
+      })
+    </script>
+
+    <script>
+      function redirectToLink() {
+        // Get the URL from the button's href attribute
+        var url = document.querySelector('.rediredt-url-btn').getAttribute('href')
+      
+        // Redirect to the specified URL
+        window.location.href = url
+      }
+    </script>
+  {% endblock %}
+{% endblock %}
+
+<!-- Quick View Modal Box Start -->
+<div class="modal fade theme-modal view-modal" id="view" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-sm-down">
+    <div class="modal-content">
+      <div class="modal-header p-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-sm-4 g-2">
+          <div class="col-lg-6">
+            <div class="slider-image">
+              <img src="web/assets/images/product/category/1.jpg" class="img-fluid blur-up lazyload" alt="" />
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="right-sidebar-modal">
+              <h4 class="title-name">Lamp Desk</h4>
+              <h4 class="price">AED 36.99</h4>
+              <div class="product-rating">
+                <ul class="rating">
+                  <li>
+                    <i data-feather="star" class="fill"></i>
+                  </li>
+                  <li>
+                    <i data-feather="star" class="fill"></i>
+                  </li>
+                  <li>
+                    <i data-feather="star" class="fill"></i>
+                  </li>
+                  <li>
+                    <i data-feather="star" class="fill"></i>
+                  </li>
+                  <li>
+                    <i data-feather="star"></i>
+                  </li>
+                </ul>
+                <span class="ms-2">8 Reviews</span>
+                <span class="ms-2 text-danger">6 sold in last 16 hours</span>
+              </div>
+
+              <div class="product-detail">
+                <h4>Product Details :</h4>
+                <p>Candy canes sugar plum tart cotton candy chupa chups sugar plum chocolate I love. Caramels marshmallow icing dessert candy canes I love soufflé I love toffee. Marshmallow pie sweet sweet roll sesame snaps tiramisu jelly bear claw. Bonbon muffin I love carrot cake sugar plum dessert bonbon.</p>
+              </div>
+
+              <ul class="brand-list">
+                <li>
+                  <div class="brand-box">
+                    <h5>Brand Name:</h5>
+                    <h6>Black Forest</h6>
+                  </div>
+                </li>
+
+                <li>
+                  <div class="brand-box">
+                    <h5>Product Code:</h5>
+                    <h6>W0690034</h6>
+                  </div>
+                </li>
+
+                <li>
+                  <div class="brand-box">
+                    <h5>Product Type:</h5>
+                    <h6>White Cream Cake</h6>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="select-size">
+                <h4>Size :</h4>
+                <select class="form-select select-form-size">
+                  <option selected>Select Size</option>
+                  <option value="1.2">1/2 KG</option>
+                  <option value="0">1 KG</option>
+                  <option value="1.5">1/5 KG</option>
+                  <option value="red">Red Roses</option>
+                  <option value="pink">With Pink Roses</option>
+                </select>
+              </div>
+
+              <div class="modal-button">
+                <button onclick="location.href = 'cart.html';" class="btn btn-md add-cart-button icon">Add To Cart</button>
+                <button onclick="location.href = 'product-left.html';" class="btn theme-bg-color view-button icon text-white fw-bold btn-md">View More Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Quick View Modal Box End -->
+
+<!-- Location Modal Start -->
+<div class="modal location-modal fade theme-modal" id="locationModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Choose your Delivery Location</h5>
+        <p class="mt-1 text-content">Enter your address and we will specify the offer for your area.</p>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="location-list">
+          <div class="search-input">
+            <input type="search" class="form-control" placeholder="Search Your Area" />
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <div class="disabled-box">
+            <h6>Select a Location</h6>
+          </div>
+
+          <ul class="location-select custom-height">
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Alabama</h6>
+                <span>Min: $130</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Arizona</h6>
+                <span>Min: $150</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>California</h6>
+                <span>Min: $110</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Colorado</h6>
+                <span>Min: $140</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Florida</h6>
+                <span>Min: $160</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Georgia</h6>
+                <span>Min: $120</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Kansas</h6>
+                <span>Min: $170</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Minnesota</h6>
+                <span>Min: $120</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>New York</h6>
+                <span>Min: $110</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="javascript:void(0)">
+                <h6>Washington</h6>
+                <span>Min: $130</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Location Modal End -->
+
+<!-- Deal Box Modal Start -->
+<div class="modal fade theme-modal deal-modal" id="deal-box" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title w-100" id="deal_today">Deal Today</h5>
+          <p class="mt-1 text-content">Recommended deals for you.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="deal-offer-box">
+          <ul class="deal-offer-list">
+            <li class="list-1">
+              <div class="deal-offer-contain">
+                <a href="javascript:voild(0)" class="deal-image"><img src="web/assets/images/vegetable/product/10.png" class="blur-up lazyload" alt="" /></a>
+
+                <a href="javascript:voild(0)" class="deal-contain">
+                  <h5>free A/C</h5>
+                  <h6>AED 52.57<del>57.62</del> <span>500 G</span></h6>
+                </a>
+              </div>
+            </li>
+
+            <li class="list-2">
+              <div class="deal-offer-contain">
+                <a href="javascript:voild(0)" class="deal-image"><img src="web/assets/images/vegetable/product/11.png" class="blur-up lazyload" alt="" /></a>
+
+                <a href="javascript:voild(0)" class="deal-contain">
+                  <h5>Free</h5>
+                  <h6>$52.57<del>57.62</del> <span>500 G</span></h6>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Deal Box Modal End -->
+
+<!-- Tap to top and theme setting button start -->
+<div class="theme-option">
+  <div class="back-to-top">
+    <a id="back-to-top" href="#"><i class="fas fa-chevron-up"></i></a>
+  </div>
+</div>
+<!-- Tap to top and theme setting button end -->
+
+<!-- Bg overlay Start -->
+<div class="bg-overlay"></div>
+<!-- Bg overlay End -->
