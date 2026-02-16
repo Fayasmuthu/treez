@@ -5878,7 +5878,7 @@ Location:
   animation-name: fade-in-down;
   animation-duration: 1s;
   animation-fill-mode: forwards;
-  background: var(--ztc-text-text-3);
+  background: #868686;
   padding: 0;
   transition: all 0.4s;
 }
